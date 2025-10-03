@@ -1,0 +1,587 @@
+/* AI简历智能填写插件 - Content Script 样式 */
+
+/* 通知组件样式 */
+.ai-resume-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 999999;
+  max-width: 350px;
+  min-width: 280px;
+  background: #ffffff;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  backdrop-filter: blur(10px);
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.ai-resume-notification.notification-success {
+  border-left: 4px solid #52c41a;
+}
+
+.ai-resume-notification.notification-error {
+  border-left: 4px solid #ff4d4f;
+}
+
+.ai-resume-notification.notification-warning {
+  border-left: 4px solid #faad14;
+}
+
+.ai-resume-notification.notification-info {
+  border-left: 4px solid #1890ff;
+}
+
+.ai-resume-notification .notification-header {
+  padding: 16px 16px 8px 16px;
+  font-weight: 600;
+  color: #262626;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-resume-notification .notification-content {
+  padding: 0 16px 16px 16px;
+  color: #595959;
+}
+
+.ai-resume-notification .notification-actions {
+  padding: 8px 16px 16px 16px;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.ai-resume-notification .notification-btn {
+  padding: 6px 12px;
+  border: 1px solid #d9d9d9;
+  background: #ffffff;
+  color: #262626;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.ai-resume-notification .notification-btn:hover {
+  background: #f5f5f5;
+  border-color: #40a9ff;
+}
+
+.ai-resume-notification .notification-btn.primary {
+  background: #1890ff;
+  color: #ffffff;
+  border-color: #1890ff;
+}
+
+.ai-resume-notification .notification-btn.primary:hover {
+  background: #40a9ff;
+  border-color: #40a9ff;
+}
+
+.ai-resume-notification .notification-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #8c8c8c;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.ai-resume-notification .notification-close:hover {
+  background: #f5f5f5;
+  color: #262626;
+}
+
+/* 高亮元素样式 */
+.ai-resume-highlight {
+  outline: 2px solid #1890ff !important;
+  outline-offset: 2px !important;
+  transition: outline 0.3s ease !important;
+  position: relative !important;
+}
+
+.ai-resume-highlight::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  background: rgba(24, 144, 255, 0.1);
+  pointer-events: none;
+  z-index: 999998;
+  border-radius: 4px;
+}
+
+.ai-resume-highlight.success {
+  outline-color: #52c41a !important;
+}
+
+.ai-resume-highlight.success::before {
+  background: rgba(82, 196, 26, 0.1);
+}
+
+.ai-resume-highlight.error {
+  outline-color: #ff4d4f !important;
+}
+
+.ai-resume-highlight.error::before {
+  background: rgba(255, 77, 79, 0.1);
+}
+
+/* 调试模式样式 */
+.ai-resume-debug-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999997;
+}
+
+.ai-resume-debug-region {
+  position: absolute;
+  border: 2px dashed #1890ff;
+  background: rgba(24, 144, 255, 0.1);
+  pointer-events: none;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.ai-resume-debug-region .debug-label {
+  position: absolute;
+  top: -24px;
+  left: 0;
+  background: #1890ff;
+  color: #ffffff;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.ai-resume-debug-region.type-basic {
+  border-color: #52c41a;
+  background: rgba(82, 196, 26, 0.1);
+}
+
+.ai-resume-debug-region.type-basic .debug-label {
+  background: #52c41a;
+}
+
+.ai-resume-debug-region.type-education {
+  border-color: #faad14;
+  background: rgba(250, 173, 20, 0.1);
+}
+
+.ai-resume-debug-region.type-education .debug-label {
+  background: #faad14;
+}
+
+.ai-resume-debug-region.type-experience {
+  border-color: #722ed1;
+  background: rgba(114, 46, 209, 0.1);
+}
+
+.ai-resume-debug-region.type-experience .debug-label {
+  background: #722ed1;
+}
+
+/* 加载状态样式 */
+.ai-resume-loading {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #1890ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 进度条样式 */
+.ai-resume-progress {
+  width: 100%;
+  height: 4px;
+  background: #f5f5f5;
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.ai-resume-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #1890ff, #40a9ff);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.ai-resume-progress-bar.success {
+  background: linear-gradient(90deg, #52c41a, #73d13d);
+}
+
+.ai-resume-progress-bar.error {
+  background: linear-gradient(90deg, #ff4d4f, #ff7875);
+}
+
+/* 字段列表样式 */
+.ai-resume-field-list {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+  background: #fafafa;
+}
+
+.ai-resume-field-item {
+  padding: 8px 12px;
+  border-bottom: 1px solid #e8e8e8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.ai-resume-field-item:last-child {
+  border-bottom: none;
+}
+
+.ai-resume-field-item .field-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d9d9d9;
+  flex-shrink: 0;
+}
+
+.ai-resume-field-item .field-status.success {
+  background: #52c41a;
+}
+
+.ai-resume-field-item .field-status.error {
+  background: #ff4d4f;
+}
+
+.ai-resume-field-item .field-status.pending {
+  background: #faad14;
+}
+
+.ai-resume-field-item .field-info {
+  flex: 1;
+  overflow: hidden;
+}
+
+.ai-resume-field-item .field-label {
+  font-weight: 500;
+  color: #262626;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ai-resume-field-item .field-value {
+  color: #8c8c8c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+/* 状态面板样式 */
+.ai-resume-status-panel {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 320px;
+  max-height: 400px;
+  background: #ffffff;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  z-index: 999999;
+  display: none;
+  overflow: hidden;
+}
+
+.ai-resume-status-panel.visible {
+  display: block;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.ai-resume-status-panel .panel-header {
+  padding: 12px 16px;
+  background: #fafafa;
+  border-bottom: 1px solid #e8e8e8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ai-resume-status-panel .panel-title {
+  font-weight: 600;
+  color: #262626;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-resume-status-panel .panel-close {
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #8c8c8c;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.ai-resume-status-panel .panel-close:hover {
+  background: #f0f0f0;
+  color: #262626;
+}
+
+.ai-resume-status-panel .panel-content {
+  padding: 16px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* 工具提示样式 */
+.ai-resume-tooltip {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.8);
+  color: #ffffff;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  z-index: 999999;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.ai-resume-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -4px;
+  border: 4px solid transparent;
+  border-top-color: rgba(0, 0, 0, 0.8);
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+  .ai-resume-notification {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    max-width: none;
+  }
+
+  .ai-resume-status-panel {
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+  }
+}
+
+/* 深色模式适配 */
+@media (prefers-color-scheme: dark) {
+  .ai-resume-notification {
+    background: #1f1f1f;
+    border-color: #434343;
+    color: #ffffff;
+  }
+
+  .ai-resume-notification .notification-header {
+    color: #ffffff;
+  }
+
+  .ai-resume-notification .notification-content {
+    color: #b3b3b3;
+  }
+
+  .ai-resume-notification .notification-btn {
+    background: #2a2a2a;
+    border-color: #434343;
+    color: #ffffff;
+  }
+
+  .ai-resume-notification .notification-btn:hover {
+    background: #363636;
+  }
+
+  .ai-resume-status-panel {
+    background: #1f1f1f;
+    border-color: #434343;
+  }
+
+  .ai-resume-status-panel .panel-header {
+    background: #2a2a2a;
+    border-bottom-color: #434343;
+  }
+
+  .ai-resume-status-panel .panel-title {
+    color: #ffffff;
+  }
+
+  .ai-resume-field-list {
+    background: #2a2a2a;
+    border-color: #434343;
+  }
+
+  .ai-resume-field-item {
+    border-bottom-color: #434343;
+  }
+
+  .ai-resume-field-item .field-label {
+    color: #ffffff;
+  }
+}
+
+/* 无障碍优化 */
+.ai-resume-notification[aria-hidden="true"] {
+  display: none;
+}
+
+.ai-resume-notification:focus-within {
+  outline: 2px solid #1890ff;
+  outline-offset: 2px;
+}
+
+.ai-resume-notification .notification-btn:focus {
+  outline: 2px solid #1890ff;
+  outline-offset: 1px;
+}
+
+/* 打印样式 */
+@media print {
+  .ai-resume-notification,
+  .ai-resume-status-panel,
+  .ai-resume-debug-overlay,
+  .ai-resume-highlight::before {
+    display: none !important;
+  }
+}
+
+/* 缩放适配 */
+@media (min-resolution: 2dppx) {
+  .ai-resume-notification {
+    border-width: 0.5px;
+  }
+
+  .ai-resume-highlight {
+    outline-width: 1px !important;
+  }
+}
+
+/* 动画性能优化 */
+.ai-resume-notification,
+.ai-resume-status-panel,
+.ai-resume-highlight {
+  will-change: transform, opacity;
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+  .ai-resume-notification {
+    border-width: 2px;
+    box-shadow: none;
+  }
+
+  .ai-resume-highlight {
+    outline-width: 3px !important;
+  }
+
+  .ai-resume-highlight::before {
+    display: none;
+  }
+}
+
+/* 减少动画模式 */
+@media (prefers-reduced-motion: reduce) {
+  .ai-resume-notification,
+  .ai-resume-status-panel,
+  .ai-resume-highlight,
+  .ai-resume-loading {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 隐藏所有AI插件相关元素的样式重置 */
+.ai-resume-notification *,
+.ai-resume-status-panel *,
+.ai-resume-field-list * {
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  text-align: left !important;
+  text-decoration: none !important;
+  list-style: none !important;
+  outline: none !important;
+}
+
+/* 重新应用必要的样式 */
+.ai-resume-notification,
+.ai-resume-notification-title,
+.ai-resume-notification-message,
+.ai-resume-notification-actions,
+.ai-resume-notification-button,
+.ai-resume-status-panel,
+.ai-resume-field-list {
+  /* 样式已在上面定义 */
+}

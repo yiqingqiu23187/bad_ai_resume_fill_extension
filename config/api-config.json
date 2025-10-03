@@ -1,0 +1,188 @@
+{
+  "api": {
+    "base_url": "http://localhost:8000",
+    "timeout": 30000,
+    "retry_count": 3,
+    "endpoints": {
+      "auth": {
+        "login": "/api/v1/auth/login",
+        "register": "/api/v1/auth/register",
+        "logout": "/api/v1/auth/logout",
+        "refresh": "/api/v1/auth/refresh",
+        "verify_email": "/api/v1/auth/verify-email",
+        "reset_password": "/api/v1/auth/reset-password",
+        "profile": "/api/v1/auth/profile"
+      },
+      "users": {
+        "profile": "/api/v1/users/profile",
+        "update_profile": "/api/v1/users/profile",
+        "change_password": "/api/v1/users/change-password",
+        "upload_avatar": "/api/v1/users/avatar"
+      },
+      "activation_codes": {
+        "use": "/api/v1/activation-codes/use",
+        "check": "/api/v1/activation-codes/check/{code}",
+        "list": "/api/v1/activation-codes/list"
+      },
+      "resumes": {
+        "list": "/api/v1/resumes/",
+        "create": "/api/v1/resumes/",
+        "detail": "/api/v1/resumes/{id}",
+        "update": "/api/v1/resumes/{id}",
+        "delete": "/api/v1/resumes/{id}",
+        "duplicate": "/api/v1/resumes/{id}/duplicate"
+      },
+      "visual_analysis": {
+        "analyze": "/api/v1/visual-analysis/analyze"
+      },
+      "analysis_history": {
+        "list": "/api/v1/analysis-history/",
+        "detail": "/api/v1/analysis-history/{id}",
+        "delete": "/api/v1/analysis-history/{id}",
+        "clear": "/api/v1/analysis-history/clear"
+      }
+    }
+  },
+  "storage": {
+    "keys": {
+      "auth_token": "ai_resume_auth_token",
+      "refresh_token": "ai_resume_refresh_token",
+      "user_info": "ai_resume_user_info",
+      "current_resume": "ai_resume_current_resume",
+      "analysis_history": "ai_resume_analysis_history",
+      "user_preferences": "ai_resume_user_preferences"
+    },
+    "cache_duration": {
+      "user_info": 3600000,
+      "resume_list": 1800000,
+      "analysis_result": 300000
+    }
+  },
+  "ui": {
+    "themes": {
+      "default": {
+        "primary_color": "#1890ff",
+        "success_color": "#52c41a",
+        "warning_color": "#faad14",
+        "error_color": "#ff4d4f",
+        "text_color": "#333",
+        "background_color": "#f8f9fa"
+      },
+      "dark": {
+        "primary_color": "#177ddc",
+        "success_color": "#49aa19",
+        "warning_color": "#d89614",
+        "error_color": "#d32029",
+        "text_color": "#e6e6e6",
+        "background_color": "#1f1f1f"
+      }
+    },
+    "analysis_modes": [
+      {
+        "key": "visual",
+        "name": "视觉分析模式",
+        "description": "使用AI视觉模型分析表单结构",
+        "recommended": true
+      },
+      {
+        "key": "traditional",
+        "name": "传统模式",
+        "description": "基于DOM结构分析表单",
+        "recommended": false
+      },
+      {
+        "key": "hybrid",
+        "name": "混合模式",
+        "description": "结合视觉和DOM分析",
+        "recommended": false
+      }
+    ],
+    "notification_position": "top-right",
+    "animation_duration": 300
+  },
+  "features": {
+    "auto_analysis": {
+      "enabled": true,
+      "confidence_threshold": 0.7,
+      "delay": 3000
+    },
+    "form_detection": {
+      "enabled": true,
+      "min_fields": 2,
+      "supported_types": ["text", "email", "tel", "textarea", "select", "radio", "checkbox"]
+    },
+    "visual_feedback": {
+      "enabled": true,
+      "highlight_duration": 2000,
+      "animation_enabled": true
+    },
+    "debug_mode": {
+      "enabled": false,
+      "log_level": "info",
+      "performance_monitoring": true
+    }
+  },
+  "security": {
+    "csrf_protection": true,
+    "rate_limiting": {
+      "analysis_requests": 10,
+      "window_minutes": 1
+    },
+    "content_security_policy": {
+      "connect_src": ["'self'", "http://localhost:8000", "https://api.example.com"],
+      "script_src": ["'self'"],
+      "style_src": ["'self'", "'unsafe-inline'"]
+    }
+  },
+  "analytics": {
+    "enabled": true,
+    "events": {
+      "analysis_started": true,
+      "analysis_completed": true,
+      "form_filled": true,
+      "user_action": true
+    },
+    "performance_tracking": true,
+    "error_reporting": true
+  },
+  "debug": {
+    "enabled": false,
+    "console_logging": true,
+    "performance_monitoring": false,
+    "network_logging": false,
+    "error_details": true
+  },
+  "browser_compatibility": {
+    "minimum_versions": {
+      "chrome": 88,
+      "firefox": 78,
+      "safari": 14,
+      "edge": 88
+    },
+    "required_features": [
+      "fetch",
+      "Promise",
+      "async/await",
+      "chrome.storage",
+      "chrome.runtime"
+    ]
+  },
+  "performance": {
+    "analysis_timeout": 30000,
+    "fill_timeout": 10000,
+    "request_timeout": 15000,
+    "max_concurrent_requests": 3,
+    "cache_enabled": true,
+    "compression_enabled": true
+  },
+  "localization": {
+    "default_language": "zh-CN",
+    "supported_languages": ["zh-CN", "en-US"],
+    "fallback_language": "en-US"
+  },
+  "update": {
+    "check_interval": 86400000,
+    "auto_update": false,
+    "update_channel": "stable"
+  }
+}
